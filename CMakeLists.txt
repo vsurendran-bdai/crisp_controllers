@@ -112,6 +112,8 @@ endif()
 
 # Link parameter libraries to the main library
 target_link_libraries(${PROJECT_NAME}
+  PUBLIC
+    pinocchio::pinocchio
   PRIVATE
     cartesian_controller_parameters
     pose_broadcaster_parameters
@@ -127,7 +129,6 @@ ament_target_dependencies(${PROJECT_NAME}
     pluginlib
     rclcpp
     rclcpp_lifecycle
-    pinocchio
     generate_parameter_library
     realtime_tools
     std_msgs
@@ -166,6 +167,13 @@ ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+
+  ament_add_gtest(test_command_validation
+    tests/test_command_validation.cpp
+  )
+  target_include_directories(test_command_validation PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+  )
 
   ament_add_gtest(test_torque_rate_saturation
     tests/test_torque_rate_saturation.cpp
